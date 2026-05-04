@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Harij Softech — Frontend assignment (Next.js)
 
-## Getting Started
+Two routes mirror the ConsultOpen / Figma screens: **`/`** dashboard (greeting, quote, **ConsultOpen AI** with chips + gradient send, focus cards, roadmap stepper, **Build Basics** checklist, Mind Gym, right analytics widgets) and **`/sessions`** career roadmap **Sessions** timeline (Build Basics module, decorative locked rows, journey donut, recommendations, resources). Shared **sidebar + top bar** match the provided layouts (teal `#209494`, pink CTAs, Inter).
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Submission brief — approach
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **State:** Task completion is the single source of truth. `sessionPhase` and `progressPercent` are derived from the task list (`src/lib/session.ts`). The checklist uses `useSyncExternalStore` with a tiny external store backed by `localStorage` (`src/hooks/usePersistedTasks.ts`) so reads stay in sync with writes without effect-driven `setState` loops.
+- **Structure:** Route-level pages stay thin; interactive UI lives under `src/components/{session,chat,layout}`. Mock AI is isolated in `src/lib/mock-ai.ts` so a future `fetch("/api/chat")` can drop in without rewriting the UI.
+- **Session rules:** Tasks unlock in order; unchecking a task clears completion for tasks after it. **Start / Continue / Completed** map to zero, partial, and full completion counts.
+- **AI coach:** Composer + Send; chips set the prompt text and **submit** the same path as manual send. Responses are async mocks with a short delay.
 
-## Learn More
+## Figma fidelity
 
-To learn more about Next.js, take a look at the following resources:
+Primary tokens are in `src/app/globals.css` (`--teal`, `--pink`, `--bg-page`, etc.), tuned to the screenshots you shared. Tweak radii or spacing in the shell under `src/components/shell/` and page sections under `src/components/dashboard/` and `src/components/sessions/` if your Dev Mode values differ slightly.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push to GitHub and import the repo on [Vercel](https://vercel.com/new), or run `npm run build` then `npm run start` for a production build.
